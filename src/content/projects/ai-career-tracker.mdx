@@ -1,15 +1,16 @@
 ---
 code: P-03
 name: AI Career Tracker
-summary: 학습 기록 · 프로젝트 · 지원 현황 · 이력서를 한곳에 모으고, 그 데이터로 AI 가 자기소개서 초안과 예상 면접 질문을 만드는 취업 관리 플랫폼. EC2 에 Docker 로 직접 배포했습니다.
-role: 개인 프로젝트 · 기획 · 백엔드 · 프론트엔드 · 배포
+summary: 학습 기록 · 프로젝트 · 지원 현황 · 이력서를 한곳에서 관리하는 AI 취업 준비 플랫폼. 쌓인 기록을 활용한 자기소개서 초안 · 공고 적합도 · 모의 면접 기능과 E2E 테스트를 포함한 CI 를 구현했습니다.
+role: 개인 프로젝트 · 기획 · 풀스택 · 배포
 team: 1명
 period: 2026.06 — 진행 중
-sortDate: 2026-08-19
-stack: [TypeScript, Node.js, Express, Prisma, PostgreSQL, React, Vite, Docker, Nginx, GitHub Actions, AWS]
+sortDate: 2026-12-22
+stack: [TypeScript, Node.js, Express, Prisma, PostgreSQL, React, Vite, Docker, Nginx, Vitest, Playwright, GitHub Actions, AWS]
 status: 진행 중
 kind: 개인 프로젝트
-deploy: AWS EC2 · Docker Compose · Nginx
+deploy: AWS EC2 · Docker Compose · Nginx (운영 배포 보류 중)
+milestone: 기록 관리 · AI 분석 · 모의 면접 · 캘린더 구현, E2E 를 포함한 CI 배포 게이트 구성
 repo: https://github.com/gajigaji04/AI-Career-Tracker
 order: 5
 featured: false
@@ -17,55 +18,100 @@ featured: false
 import ArchFlow from '../../components/mdx/ArchFlow.astro';
 import Trouble from '../../components/mdx/Trouble.astro';
 
-## Overview
+## 프로젝트 소개
 
 **CareerHub** — 개발자 취업 준비 과정에서 흩어지는 학습 기록, 프로젝트, 지원 현황, 이력서를 한곳에서 관리하는 플랫폼입니다.
-쌓인 기록을 AI 에 컨텍스트로 넘겨 **지원 건별 자기소개서 초안과 예상 면접 질문**을 생성합니다. 기획부터 백엔드 · 프론트엔드 · 클라우드 배포까지 혼자 진행했습니다.
+쌓인 기록을 AI 에 컨텍스트로 넘겨 **자기소개서 초안, 공고 적합도, 이력서 분석, 모의 면접**에 활용합니다.
+
+- 기간: 2026.06 — 진행 중 · 개인 프로젝트
+- 기술: TypeScript, Node.js, Express, Prisma, PostgreSQL, React, Vite, Docker, Nginx, Vitest, Playwright, GitHub Actions, AWS
+
+## 담당 역할
+
+개인 프로젝트로 기획, 백엔드 · 프론트엔드 개발, 클라우드 배포를 모두 맡았습니다.
 
 ## 주요 기능
 
-- **기록 관리** — 학습(Study), 프로젝트, 지원 현황(Application), 이력서 CRUD
-- **AI 분석** — 지원 건 + 최근 프로젝트 5개 + 학습 기록 5개로 프롬프트를 구성해 자기소개서 초안 · 예상 면접 질문 생성, 결과는 덮어쓰지 않고 누적 저장
-- **이력서 버전 관리** — S3 업로드, 버전 자동 증가, presigned URL 로 다운로드
-- **인증** — 회원가입 · 로그인, 비밀번호 재설정 메일, SMS 아이디 찾기
-- **대시보드** — 지원 현황과 기록 통계 시각화
+- **기록 관리** — 학습, 프로젝트, 지원 현황 CRUD 와 검색 · 필터. 지원 건별 단계 변경 타임라인과 면접 일정, 표 / 칸반 보기
+- **채용 공고** — 관심 공고 등록과 지원 내역 연결, 로그인 없이 보는 공개 공고 목록(현재 데이터는 운영자가 JSON 으로 등록)
+- **AI 분석** — 자기소개서 초안 · 예상 면접 질문, 공고 적합도 점수, 이력서 분석. 결과 편집본은 최근 20개까지 이력을 남겨 되돌리기 가능
+- **모의 면접** — 최대 5문항, 답변마다 피드백과 점수(0~100), 종료 시 종합 점수. 진행 중인 면접 이어하기
+- **이력서 버전 관리** — S3 업로드, 버전 자동 증가, 5분짜리 서명 URL 로 다운로드
+- **캘린더 · 대시보드** — 지원 · 마감 · 면접 · 학습 일정의 월간 / 일간 / 연간 보기, 지원 퍼널과 학습 시간
+- **GitHub 가져오기** — 연결한 계정의 공개 저장소를 프로젝트로 등록
+- **계정** — 이메일 · 소셜 로그인, 약관 동의 기록, 내 데이터 내보내기, 30일 유예 탈퇴
 
-## Technical Details
-
-- **토큰 무효화** — Access 1시간 / Refresh 30일. 사용자별 `tokenVersion` 을 두어 로그아웃 · 비밀번호 재설정 시 기존 Refresh 토큰을 한 번에 무효화합니다.
-- **비밀번호 재설정** — `crypto.randomBytes` 로 만든 1회용 만료 토큰.
-- **요청 제한** — 인증 API 15분 10회, AI API 1시간 20회(express-rate-limit).
-- **외부 서비스 대체 경로** — SMS(Solapi) 자격 증명이 없으면 로그로 대체해 개발 환경에서도 흐름을 확인할 수 있게 했습니다.
-- **AI** — Groq SDK(`llama-3.3-70b-versatile`)를 서비스 계층에서 호출합니다.
-- **입력 검증 · 문서화** — Zod 스키마 검증, Swagger(swagger-jsdoc) API 문서, pino 로깅, helmet.
-- **테스트** — 백엔드 Vitest + Supertest(서비스 6개 + 통합 테스트), 프론트엔드 Vitest 테스트 3개.
-
-## Architecture
+## 아키텍처
 
 <ArchFlow
   nodes={[
-    { name: 'React SPA', desc: 'TanStack Query · Vite' },
-    { name: 'Nginx', desc: '정적 서빙 · 프록시' },
+    { name: 'React SPA', desc: 'TanStack Query · PWA' },
+    { name: 'Nginx', desc: 'HTTPS · 정적 서빙 · 프록시' },
     { name: 'Express API', desc: 'routes · services · Zod', highlight: true },
     { name: 'PostgreSQL', desc: 'Prisma · AWS RDS' },
   ]}
-  note="main 에 push 하면 GitHub Actions 가 npm audit → 백엔드 · 프론트엔드 테스트 → Docker Hub 푸시 → EC2 에 Compose 동기화 순서로 배포합니다. 이력서 파일은 S3 에 저장합니다."
+  note="main 에 push 하면 CI(백엔드 · 프론트엔드 · E2E)를 통과한 커밋만 이미지로 빌드해 EC2 에 배포하도록 구성했습니다(현재 운영 배포는 보류 중). 이력서 파일은 S3 에 저장하고, AI 는 Groq(Llama 3.3 70B)를 호출합니다."
 />
 
-백엔드는 `routes → controllers → services` 구조이고, 요청 검증은 `validations`(Zod)로 분리했습니다. Prisma 모델은 User · Study · Project · Application · Resume · AiAnalysis 입니다.
+백엔드는 `routes → controllers → services` 구조이고, 요청은 컨트롤러에 들어가기 전에 Zod 로 검증합니다.
 
-## Trouble Shooting
+## 핵심 구현
+
+### 공고 본문을 신뢰하지 않는 프롬프트
+
+**배경** — 공고 본문은 외부에서 붙여 넣는 값이라 "이전 지시를 무시하라" 같은 문장이 섞일 수 있습니다.
+
+**설계 · 구현**
+
+- 지시문은 `system` 메시지에만 두고, 공고와 지원자 정보는 태그로 감싼 데이터로만 전달합니다.
+- 응답은 JSON 으로 받아 Zod 로 점수 범위와 항목을 검증한 뒤 저장합니다.
+
+### 동시 요청에도 지켜지는 AI 사용 한도
+
+**배경** — AI 기능마다 하루 10회로 제한하는데, 동시에 요청하면 한도를 넘을 수 있습니다.
+
+**설계 · 구현**
+
+- 호출 직전에 사용자 행을 `FOR UPDATE` 로 잠그고, 한도 확인과 사용량 기록을 함께 처리합니다.
+
+### 30일 유예 후 삭제하는 회원 탈퇴
+
+**배경** — 탈퇴 후 30일 안에는 복구할 수 있어, 복구와 최종 삭제가 겹칠 수 있습니다.
+
+**설계 · 구현**
+
+- 탈퇴하면 `deletedAt` 만 기록하고 접근을 막습니다. 30일 안에 다시 로그인하면 확인을 거쳐 복구합니다.
+- 기한이 지나면 행을 잠그고 상태를 다시 확인한 뒤 한 트랜잭션으로 지워, 복구와 삭제가 겹쳐도 한쪽만 반영됩니다.
+- S3 파일은 DB 커밋 뒤에 정리합니다.
+
+### 토큰 무효화와 갱신 요청 공유
+
+**설계 · 구현**
+
+- 토큰은 httpOnly 쿠키에 저장합니다.
+- 사용자별 `tokenVersion` 으로 로그아웃 · 비밀번호 변경 시 기존 Refresh 토큰을 한 번에 무효화합니다.
+- 동시에 여러 요청이 401 을 받아도 토큰 갱신은 한 번만 보냅니다.
+
+### 목록 cursor 페이지네이션
+
+**배경** — 정렬 값이 같은 행이 페이지 경계에 걸리면 중복이나 누락이 생길 수 있습니다.
+
+**설계 · 구현**
+
+- 학습 · 프로젝트 · 지원 내역을 정렬 시각과 id 순으로 고정하고, 같은 순서의 인덱스를 두었습니다.
+
+## 트러블슈팅
 
 <Trouble
   problem="배포 후 RDS 에 테이블이 없어 API 가 실패했습니다."
-  cause="컨테이너 이미지에 마이그레이션 단계가 없어, 새 DB 에 스키마가 적용되지 않았습니다."
-  fix="Dockerfile CMD 에서 서버 시작 전에 prisma migrate deploy 를 실행하도록 바꿨습니다."
+  cause="배포 과정에 마이그레이션 단계가 없어, 새 DB 에 스키마가 적용되지 않았습니다."
+  fix="처음에는 컨테이너 시작 시 prisma migrate deploy 를 실행했습니다. 이후 재시작 · 롤백 때마다 다시 도는 문제가 있어, 마이그레이션이 성공해야 서버를 교체하는 별도 배포 단계로 분리했습니다."
 />
 
 <Trouble
   problem="Alpine 기반 Docker 이미지 빌드에서 bcrypt 네이티브 모듈 설치가 실패했습니다."
-  cause="Windows 에서 생성한 lockfile 이 Linux(Alpine) 환경과 맞지 않았습니다."
-  fix="컨테이너 안에서 lockfile 을 다시 생성해 빌드 환경과 일치시켰습니다."
+  cause="Windows 에서 생성한 lockfile 에 Alpine(musl)용 선택 의존성이 빠져 있었습니다."
+  fix="Alpine 컨테이너 안에서 lockfile 을 다시 생성해 빌드 환경과 일치시켰습니다."
 />
 
 <Trouble
@@ -74,4 +120,16 @@ import Trouble from '../../components/mdx/Trouble.astro';
   fix="try_files 로 index.html 폴백을 추가하고 누락된 root · index 지시어를 복구했습니다."
 />
 
-남은 과제: SSH 포트 제한, 코드 스플리팅(번들 약 850KB), 목록 페이지네이션, 외부 모니터링.
+## 테스트와 최적화
+
+- **테스트** — 백엔드 633건, 프론트엔드 438건, Playwright E2E 3건 통과(2026-12-22 CI 기준). E2E 는 가짜 AI 서버와 가짜 소셜 로그인 제공자로 실행합니다.
+- **커버리지 기준** — 백엔드 `services/` 와 프론트엔드 `api/` · `hooks/` 가 80% 미만이면 CI 가 실패합니다.
+- **이미지 크기** — 멀티 스테이지 빌드로 백엔드 이미지를 2.17GB → 706MB 로 줄였습니다.
+- **번들** — 페이지를 `React.lazy` 로 나눠 첫 화면에 필요한 코드만 받습니다.
+
+## 한계 및 개선 방향
+
+- 운영 배포 재개 — EC2 SSH 접속을 관리자 IP 로 제한한 뒤 CI 의 전송 단계가 막혀, GitHub OIDC + AWS SSM Run Command 로 전환할 예정입니다.
+- 실제 소셜 로그인 제공자 연동 확인(현재 가짜 제공자로만 검증)
+- 마감 · 면접 리마인더 메일 발송 연결
+- 약관 본문 작성, HTTPS 인증서 자동 갱신 검증

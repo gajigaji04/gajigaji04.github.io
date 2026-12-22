@@ -57,7 +57,7 @@ $RECYCLE.BIN/
 *.swp
 *.swo
 *~
-# Claude Code 개인 설정 (공유 규칙은 CLAUDE.md 로 커밋)
+# Claude Code 개인 설정 · 작업 규칙 (로컬에만 둠)
 .claude/settings.local.json
 CLAUDE.md
 

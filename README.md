@@ -1,6 +1,6 @@
 # gajigaji04.github.io
 
-웹 개발자 gajigaji04의 포트폴리오 겸 기술 블로그입니다.
+백엔드 중심 풀스택 개발자 gajigaji04의 포트폴리오 겸 기술 블로그입니다.
 미니멀 디자인(Zinc 무채색 · Geist + Pretendard · 768px 단일 컬럼), 다크/라이트 테마, 정적 검색을 지원합니다.
 
 - **프레임워크**: [Astro](https://astro.build) 7 (정적 출력) · MDX
@@ -18,7 +18,6 @@
 | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) | 디자인 · 코드 · 콘텐츠 · 커밋 메시지 규칙 |
 | [docs/BRANCHING.md](docs/BRANCHING.md) | 브랜치 규칙, Claude 작업 요청 흐름, 기존 브랜치 정리 |
 | [docs/WORKLOG.md](docs/WORKLOG.md) | 작업 기록 (최신이 위) |
-| [CLAUDE.md](CLAUDE.md) | Claude 가 이 저장소에서 작업할 때 따르는 규칙 |
 
 ## 명령어
 

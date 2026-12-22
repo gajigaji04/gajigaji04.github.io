@@ -1,48 +1,106 @@
 ---
 code: P-09
 name: Orbit Threaded Discussion Board
-summary: 게시글 · 댓글 CRUD 와 회원 관리를 갖춘 React + Express + MySQL 커뮤니티 게시판. 2023년에 처음 만들고 2026년에 다시 정비하고 있습니다.
+summary: 회원과 비회원이 함께 쓰는 커뮤니티형 스레드 게시판. 2023년에 만든 서비스를 TypeScript 와 Drizzle ORM 으로 재구성하고, 세션 인증 · 신고 처리 · 관리자 권한 체계를 구현했습니다.
 role: 개인 프로젝트 · 풀스택
 team: 1명
 period: 2023.11 — 진행 중
-sortDate: 2026-10-17
-stack: [JavaScript, React, Express, MySQL, styled-components]
+sortDate: 2026-12-22
+stack: [TypeScript, React, Vite, Tailwind CSS, Node.js, Express, Drizzle, MySQL, Vitest, GitHub Actions]
 status: 진행 중
 kind: 개인 프로젝트
+milestone: 게시판 · 대댓글 · 비회원 글쓰기 · 관리자 기능 구현, 배포는 준비 중
 repo: https://github.com/gajigaji04/Orbit-threaded-discussion-board
 order: 9
 featured: false
 ---
 import ArchFlow from '../../components/mdx/ArchFlow.astro';
+import Trouble from '../../components/mdx/Trouble.astro';
 
-## Overview
+## 프로젝트 소개
 
-React 클라이언트와 Express REST API, MySQL 로 구성한 커뮤니티형 게시판입니다.
-2023년 11–12월에 처음 개발했고, 2026년 10월에 MySQL 연결 · 디자인 · 문서를 다시 정비했습니다.
+React 클라이언트와 Express REST API, MySQL 로 구성한 커뮤니티형 스레드 게시판입니다.
+2023년 11–12월에 JavaScript 로 처음 만들었고, 2026년 12월에 서버를 TypeScript 와 Drizzle ORM 으로 전환하고 프론트엔드를 다시 구성했습니다.
+
+- 기간: 2023.11 — 진행 중 · 개인 프로젝트
+- 기술: TypeScript, React, Vite, Tailwind CSS, Node.js, Express, Drizzle, MySQL, Vitest, GitHub Actions
+
+## 담당 역할
+
+개인 프로젝트로 백엔드와 프론트엔드 개발을 모두 맡았습니다.
 
 ## 주요 기능
 
-- **게시글** — 작성 · 조회 · 수정 · 삭제
-- **댓글** — 작성 · 조회 · 삭제
-- **회원** — 가입 · 조회 · 수정 · 삭제, bcrypt 비밀번호 해싱
-- **페이지** — 홈, 게시글 목록 · 상세, 소개, 문의
+- **게시판 · 게시글** — 게시판 생성과 쓰기 권한, 마크다운 작성 도구, 검색, 최신 · 인기 정렬, 좋아요
+- **댓글** — 작성 · 수정 · 삭제, 2단계 대댓글
+- **비회원 글쓰기** — 닉네임과 비밀번호로 글 · 댓글 작성, 도배 방지
+- **회원** — 가입 · 로그인, 공개 프로필, 댓글 · 답글 알림, 신고, 탈퇴
+- **관리자** — 회원 정지 · 강등, 콘텐츠 삭제와 30일 이내 복구, 신고 처리, 감사 로그, 6개월 임기와 지명 · 갱신 승인
 
-## Technical Details
-
-- **공통 에러 처리** — 잘못된 JSON 은 400, 중복 키(`ER_DUP_ENTRY`)는 409 로 응답하는 공통 에러 핸들러와 `asyncHandler` 래퍼
-- **DB 초기화** — 서버 시작 시 데이터베이스와 테이블을 자동 생성(`schema.sql`)
-- **보안 미들웨어** — helmet, cors, mysql2 커넥션 풀
-
-## Architecture
+## 아키텍처
 
 <ArchFlow
   nodes={[
-    { name: 'React (CRA)', desc: 'React Router · axios' },
-    { name: 'Express', desc: 'routes → controllers', highlight: true },
-    { name: 'models', desc: 'mysql2 커넥션 풀' },
-    { name: 'MySQL', desc: 'posts · comments · users' },
+    { name: 'React SPA', desc: 'TanStack Query · Vite' },
+    { name: 'Express', desc: '세션 · CSRF · 권한 검사' },
+    { name: 'services', desc: '업무 규칙 · 트랜잭션', highlight: true },
+    { name: 'MySQL', desc: 'Drizzle ORM' },
   ]}
-  note="Express 가 빌드된 클라이언트를 정적 파일로 서빙하고, 그 외 경로는 SPA 로 넘깁니다."
+  note="서버는 routes → controllers → services → models 구조입니다. 입력은 Zod 로 검증하고, 스키마 변경은 Drizzle 마이그레이션으로 관리합니다."
 />
 
-남은 과제: 대댓글(스레드) 구조, 게시글 · 댓글의 작성자 연결, 로그인(JWT).
+## 핵심 구현
+
+### 세션 인증과 즉시 무효화
+
+**배경** — 정지 · 탈퇴 · 강등 · 비밀번호 변경이 이미 로그인된 세션에도 바로 반영되어야 합니다.
+
+**설계 · 구현**
+
+- JWT 대신 HttpOnly 세션 쿠키와 CSRF 토큰을 사용하고, DB 에는 세션 토큰의 해시만 저장합니다.
+- 요청마다 역할과 상태를 DB 에서 확인합니다.
+- 권한이나 상태가 바뀌면 `token_version` 을 올려 기존 세션을 바로 무효화합니다.
+
+### 마지막 관리자 보호
+
+**배경** — 활성 관리자가 0명이 되는 탈퇴 · 강등 · 정지는 동시에 요청해도 막아야 합니다.
+
+**설계 · 구현**
+
+- 활성 관리자 행을 잠그고 인원을 확인한 뒤, 같은 트랜잭션에서 상태를 바꿉니다.
+
+**검증** — 서버 테스트에서 관리자 동시 요청을 다룹니다.
+
+### 비회원 개인정보 최소화
+
+**설계 · 구현**
+
+- 비회원의 원본 IP 는 저장하지 않고, 식별용 HMAC 값과 화면 표시용 부분 IP 만 남깁니다.
+- 글을 삭제하면 두 값도 함께 지웁니다.
+
+### 삭제 콘텐츠 보관과 정리
+
+**설계 · 구현**
+
+- 삭제한 글과 댓글은 30일 동안 보관하며, 관리자만 사유를 남기고 복구할 수 있습니다.
+- 기한이 지난 데이터는 정리 스크립트로 지웁니다. 기본 동작은 대상만 확인하는 dry-run 입니다.
+
+## 트러블슈팅
+
+<Trouble
+  problem="탈퇴 후 30일 재가입 차단을 악센트나 보이지 않는 문자를 섞은 이메일로 우회할 수 있었습니다. 로그인 시도 제한도 같은 방법으로 피할 수 있었습니다."
+  cause="차단 해시는 NFKC 정규화 기준인데 DB 는 콜레이션(utf8mb4_0900_ai_ci) 기준으로 비교해, DB 에서는 같은 값이 해시에서는 달랐습니다."
+  fix="해시와 로그인 제한 키를 DB 콜레이션 가중치(WEIGHT_STRING) 기준으로 통일하고, 가입 · 수정 시 보이지 않는 문자를 거부하도록 했습니다."
+/>
+
+## 테스트
+
+- **서버** — 373건 통과(2026-12-22 CI 기준). 전용 MySQL DB 에서 실행하며 관리자 동시 요청도 다룹니다.
+- **클라이언트** — 188건 통과(2026-12-22 CI 기준)
+- **CI** — PR 마다 GitHub Actions 가 lint, 타입 검사, 빌드, 테스트를 실행합니다.
+
+## 한계 및 개선 방향
+
+- 배포와 모니터링
+- 정리 스크립트 주기 실행
+- 메모리 기반 요청 제한의 저장소 이전

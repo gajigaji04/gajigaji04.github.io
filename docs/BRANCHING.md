@@ -36,7 +36,7 @@
    git switch main && git pull
    git switch -c claude/<주제>      # 예: claude/blog-series
    ```
-2. 그 브랜치에서 Claude 에게 요청합니다. Claude 는 저장소의 `CLAUDE.md` 규칙을 따르며 **커밋 · push 는 하지 않습니다.**
+2. 그 브랜치에서 Claude 에게 요청합니다. Claude 는 로컬의 `CLAUDE.md` 규칙(깃에는 올리지 않음)을 따르며 **커밋 · push 는 하지 않습니다.**
 3. 결과를 확인합니다: `npm run build` → `npm run verify` → `npm run preview` 로 화면 확인
 4. 직접 커밋하고 push → Pull Request 생성 → PR 빌드가 통과하면 `main` 에 병합
 5. 병합 후 브랜치 삭제
