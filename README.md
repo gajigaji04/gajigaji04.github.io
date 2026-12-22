@@ -1,6 +1,6 @@
 # gajigaji04.github.io
 
-웹 개발자 gajigaji04의 포트폴리오 겸 기술 블로그입니다.
+백엔드 중심 풀스택 개발자 gajigaji04의 포트폴리오 겸 기술 블로그입니다.
 미니멀 디자인(Zinc 무채색 · Geist + Pretendard · 768px 단일 컬럼), 다크/라이트 테마, 정적 검색을 지원합니다.
 
 - **프레임워크**: [Astro](https://astro.build) 7 (정적 출력) · MDX

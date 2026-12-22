@@ -3,6 +3,35 @@
 최신 기록이 위에 옵니다. 작업을 마치면 맨 위에 `### YYYY-MM-DD — 제목 (브랜치, 커밋 여부)` 형식으로 추가합니다.
 (이 파일은 `CLAUDE.md` 가 매 대화마다 읽히는 비용을 줄이려고 분리했습니다. 필요할 때만 엽니다.)
 
+### 2026-12-22 — About 문구 교체 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- 사용자 원문 4문단으로 교체했다가 되돌린 뒤, 최종은 사용자 원문 4줄 불릿(11-24 버전을 다듬은 문구)
+
+### 2026-12-22 — Tech Stack 설명 확정 · 사용 근거 확인 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- 사용자 지정 5영역 23개. Frontend · Infra · Testing 설명만 변경. 7개 저장소의 설정 파일로 전부 사용 확인(Next.js 는 Schedule App, MySQL 은 Orbit 에서만 사용)
+
+### 2026-12-22 — 홈 소개 · Tech Stack 축약 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- 사용자 요청(면접관 기준 핵심만). About 3줄(대표 프로젝트 · 담당 · 결과), Tech Stack 5영역 23개, 한 줄 소개 · 직무 축약. 뺀 기술은 프로젝트별 `stack` 에 유지
+
+### 2026-12-22 — 소개를 "백엔드 중심 풀스택" 으로 변경 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- 사용자 결정. 직무 · 한 줄 소개 · About · `SITE.description` · README · 블로그 소개 글의 "백엔드 개발자" 표기 변경, Tech Stack 은 Backend → Frontend 순서
+
+### 2026-12-22 — Tech Stack 풀스택 구성 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- 영역 6개로 재구성: Frontend 를 맨 앞으로 분리, C · Python 은 Others. Next.js · TanStack Query · Supabase · Vercel 추가(공개 프로젝트 사용 기술). 직무 · 한 줄 소개는 백엔드 표기 유지
+
+### 2026-12-22 — 홈 프로필 갱신 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- About 5줄로 다시 씀(TravelPay · Logistics MSA · 개인 프로젝트, 수치는 프로젝트 글 기준). 한 줄 소개 · 실명 미표시는 유지, `SITE.description` 의 "웹 개발자" → "백엔드 개발자"
+
+### 2026-12-22 — Tech Stack 갱신 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- `STACK`: 공개 프로젝트에서 실제로 쓴 기술만 추가(Express · Flyway · Prisma · Drizzle · Nginx · GitHub Actions · Vitest · Playwright · Tailwind CSS · C · Python). Node.js · Eureka · OpenFeign · Resilience4j 는 Backend 로 이동. 영역 5개는 유지
+- 프로젝트 `stack`: 본문 · CI 에 있는데 빠졌던 테스트 도구 · DB 보완
+
 ### 2026-12-22 — 프로젝트 글 양식 통일 (`feat/astro-portfolio-redesign`, 미커밋)
 
 - 긴 글 4개의 형식(배경 → 설계 · 구현 → 검증)을 기준으로 나머지 글을 재배치. 소개 끝 기간 · 기술 불릿, 담당 역할, 주요 기능 섹션을 맞춤. 규칙은 `CONVENTIONS.md` 3절

@@ -9,7 +9,7 @@ const cats = countBy(posts, (p) => [p.data.category]);
 const tags = countBy(posts, (p) => p.data.tags.map(slugifyTag)).map(([t]) => t);
 const featured = posts.filter((p) => p.data.featured);
 const rest = posts.filter((p) => !p.data.featured);
-const LEAD = '백엔드 개발자로서의 설계 고민, 장애 해결 과정, 성능 개선 경험을 기록합니다.';
+const LEAD = '백엔드 중심 풀스택 개발자로서의 설계 고민, 장애 해결 과정, 성능 개선 경험을 기록합니다.';
 ---
 <BaseLayout title="Blog" description={LEAD}>
   <section class="sec page-head" data-blog>
