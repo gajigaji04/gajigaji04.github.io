@@ -2,8 +2,8 @@
 hidden: true
 code: P-12
 name: gajigaji04.github.io
-summary: 미니멀한 개인 홈페이지 겸 기술 블로그. 정적 배포, 다크/라이트 테마, 전문 검색, 기존 URL 리다이렉트.
-role: 기획 · 디자인 · 개발
+summary: 프로필 · 프로젝트 · 글을 모은 개인 홈페이지 겸 기술 블로그. Astro 정적 빌드로 다크/라이트 테마, 전문 검색, 기존 URL 리다이렉트를 구현했습니다.
+role: 개인 프로젝트 · 기획 · 디자인 · 개발
 team: 1명
 period: 2026.11 — 진행 중
 sortDate: 2026-11-15
@@ -21,9 +21,12 @@ import Adr from '../../components/mdx/Adr.astro';
 import Trouble from '../../components/mdx/Trouble.astro';
 import SampleBadge from '../../components/SampleBadge.astro';
 
-## 개요
+## 프로젝트 소개
 
 기존 Jekyll 테마(Plainwhite) 기반 블로그를 개발자 개인 홈페이지로 개편했습니다. 프로필, 프로젝트, 블로그를 하나의 일관된 디자인 언어로 묶는 것이 목표입니다.
+
+- 기간: 2026.11 — 진행 중 · 개인 프로젝트
+- 기술: Astro, TypeScript, MDX
 
 ## 문제 정의와 목표
 
@@ -31,6 +34,19 @@ import SampleBadge from '../../components/SampleBadge.astro';
 - [x] 다크/라이트 테마와 코드 하이라이팅을 함께 지원
 - [x] 프로젝트 필터 · 보기 전환, 블로그 전문 검색
 - [x] 기존 URL과 SEO 자산 보존
+
+## 담당 역할
+
+개인 프로젝트로 기획, 디자인, 개발을 모두 맡았습니다.
+
+## 주요 기능
+
+- **프로필 · 프로젝트 · 블로그**를 하나의 미니멀 디자인으로 통일
+- **다크/라이트 테마** — OS 설정을 따르고, 선택은 기억되며 첫 화면 깜빡임 없음
+- **전문 검색**(⌘K) — 서버 없이 Pagefind 정적 인덱스로 글 · 프로젝트 검색
+- **프로젝트 필터 · 보기 전환**, 블로그 **검색 · 카테고리 · 태그** 필터 (URL 에 상태 유지)
+- **GitHub 활동 그래프** — 빌드 시 GitHub API 로 갱신, 매일 자동 재빌드
+- **기존 Jekyll URL 리다이렉트**, RSS, sitemap
 
 ## 아키텍처
 
@@ -43,15 +59,6 @@ import SampleBadge from '../../components/SampleBadge.astro';
   ]}
   note="빌드 시 GitHub API에서 기여 데이터를 받아 정적 HTML에 포함 · 매일 1회 예약 빌드"
 />
-
-## 주요 기능
-
-- **프로필 · 프로젝트 · 블로그**를 하나의 미니멀 디자인으로 통일
-- **다크/라이트 테마** — OS 설정을 따르고, 선택은 기억되며 첫 화면 깜빡임 없음
-- **전문 검색**(⌘K) — 서버 없이 Pagefind 정적 인덱스로 글 · 프로젝트 검색
-- **프로젝트 필터 · 보기 전환**, 블로그 **검색 · 카테고리 · 태그** 필터 (URL 에 상태 유지)
-- **GitHub 활동 그래프** — 빌드 시 GitHub API 로 갱신, 매일 자동 재빌드
-- **기존 Jekyll URL 리다이렉트**, RSS, sitemap
 
 ## 기술적 의사결정
 

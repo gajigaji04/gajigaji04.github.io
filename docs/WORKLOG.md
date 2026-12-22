@@ -3,6 +3,34 @@
 최신 기록이 위에 옵니다. 작업을 마치면 맨 위에 `### YYYY-MM-DD — 제목 (브랜치, 커밋 여부)` 형식으로 추가합니다.
 (이 파일은 `CLAUDE.md` 가 매 대화마다 읽히는 비용을 줄이려고 분리했습니다. 필요할 때만 엽니다.)
 
+### 2026-12-22 — 프로젝트 글 양식 통일 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- 긴 글 4개의 형식(배경 → 설계 · 구현 → 검증)을 기준으로 나머지 글을 재배치. 소개 끝 기간 · 기술 불릿, 담당 역할, 주요 기능 섹션을 맞춤. 규칙은 `CONVENTIONS.md` 3절
+- 근거 없는 검증 · 배경은 넣지 않음. 숨김 글 중 사이트 소개(의사결정 · 회고 예시)와 Encore(구현 전)는 핵심 구현 없음
+
+### 2026-12-22 — 최종 확인 · CLAUDE.md 추적 해제 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- CareerHub(398183a) · Orbit(43c5177) 의 main 에 새 커밋 없음, 최신 CI 통과. 글은 최신 상태라 수정 없음. CareerHub 데모는 19:30 에도 접속 시간 초과
+- `CLAUDE.md` 를 깃 추적에서 제외(파일은 로컬 유지), README · docs 의 관련 설명 정리
+
+### 2026-12-22 — 프로젝트 설명 통일 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- 프로젝트 14개(숨김 5개 포함) `summary` 를 "무엇인지 + 직접 구현한 핵심" 두 문장으로 통일, 섹션 이름 · 순서 통일(규칙은 `CONVENTIONS.md` 3절, 템플릿 · `CONTENT_GUIDE.md` 도 갱신). 핵심 구현 본문과 수치는 유지
+- 본문 끝 "남은 과제 / 알려진 제한" 문단 → `## 한계 및 개선 방향` 섹션
+- DevPulse: 11월 "초기 세팅" 설명을 저장소 코드(12-07) 기준으로 다시 씀. 서버 계층 · 공통 오류/응답만 구현, 프로젝트 API 는 예시 데이터, DB 모델 없음
+
+### 2026-12-22 — AI Career Tracker · Orbit 2차 갱신 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- 1차 갱신 뒤 두 저장소는 문서 · 스크린샷만 바뀜(CareerHub 398183a, Orbit 43c5177). 최신 CI 로그의 테스트 수도 동일(633 · 438 · 3 / 373 · 188)
+- CareerHub: README 에 맞춰 운영 배포 보류와 OIDC + SSM 전환 계획 표기, 커버를 저장소의 새 `docs/images/dashboard.png` 로 교체. 데모는 여전히 접속 시간 초과라 `live` 없음
+- Orbit: sortDate · 테스트 기준일을 12-22 로 변경, 사용자가 넣은 커버 이미지 확인
+
+### 2026-12-22 — AI Career Tracker · Orbit 프로젝트 갱신 (`feat/astro-portfolio-redesign`, 미커밋)
+
+- 두 저장소 README · 문서 · CI 로그 기준으로 본문과 stack · summary · sortDate · milestone 갱신. order · featured 는 유지
+- 테스트 수는 CI 로그 실측: CareerHub 백엔드 633 · 프론트 438 · E2E 3(b6b4d60), Orbit 서버 373 · 클라이언트 188(381fcf1, README 의 365 · 185 는 12-18 기준)
+- CareerHub 데모(aicareerhub-site.duckdns.org)는 접속 시간 초과라 `live` 를 넣지 않음. 접속이 확인되면 추가
+
 ### 2026-11-24 — 최종 점검 (`feat/astro-portfolio-redesign`, 미커밋)
 
 - ByteSieve `milestone`: 테스트 84개 → "v1.0.1 기준 테스트 97개 통과" 로 바꿔 "v1.0.0 정식 릴리스 완료" 뒤로 이동(사용자 결정)

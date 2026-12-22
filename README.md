@@ -18,7 +18,6 @@
 | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) | 디자인 · 코드 · 콘텐츠 · 커밋 메시지 규칙 |
 | [docs/BRANCHING.md](docs/BRANCHING.md) | 브랜치 규칙, Claude 작업 요청 흐름, 기존 브랜치 정리 |
 | [docs/WORKLOG.md](docs/WORKLOG.md) | 작업 기록 (최신이 위) |
-| [CLAUDE.md](CLAUDE.md) | Claude 가 이 저장소에서 작업할 때 따르는 규칙 |
 
 ## 명령어
 

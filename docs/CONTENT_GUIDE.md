@@ -111,7 +111,7 @@ export const STACK = [
 ---
 code: P-05                    # 표시 번호. 순서대로
 name: Todo App
-summary: 한두 문장 요약. 카드와 검색 결과, 링크 미리보기에 쓰입니다.
+summary: 할 일을 관리하는 웹앱. 4인 팀에서 프론트엔드를 맡아 실시간 동기화를 구현했습니다.   # 무엇인지 + 직접 구현한 핵심, 두 문장
 role: 팀 프로젝트 · 프론트엔드 담당
 team: 4명
 period: 2025.03 — 2025.06     # 진행 중이면 "2026.01 — 진행 중"
@@ -148,12 +148,14 @@ import ArchFlow from '../../components/mdx/ArchFlow.astro';
 import Adr from '../../components/mdx/Adr.astro';
 import Trouble from '../../components/mdx/Trouble.astro';
 
-## 개요
-무엇을, 누구를 위해 만들었는지 2~3문장.
+## 프로젝트 소개
+무엇을, 어떤 문제 때문에 만들었는지 2~3문장.
 
-## 문제 정의와 목표
-- [x] 달성한 목표
-- [ ] 아직 못한 목표
+## 담당 역할
+팀 프로젝트는 본인 범위와 팀원 범위를 구분. 개인 프로젝트는 생략 가능.
+
+## 주요 기능
+- **기능 이름** — 사용자가 무엇을 할 수 있는지
 
 ## 아키텍처
 <ArchFlow
@@ -165,10 +167,10 @@ import Trouble from '../../components/mdx/Trouble.astro';
   note="(선택) 흐름도 아래 설명 한 줄"
 />
 
-## 주요 기능
-- **기능 이름** — 사용자가 무엇을 할 수 있는지
+## 핵심 구현
+### 구현한 것
+어떤 문제를 어떻게 풀었는지. 선택 이유를 남길 때는 Adr 사용.
 
-## 기술적 의사결정
 <Adr id="ADR-001" title="상태 관리: Redux 대신 Zustand" status="채택" open
   context="어떤 상황·제약이 있었는지"
   decision="무엇을 골랐고 대안은 무엇이었는지"
@@ -177,8 +179,14 @@ import Trouble from '../../components/mdx/Trouble.astro';
 ## 트러블슈팅
 <Trouble problem="무엇이 안 됐는지" cause="원인을 어떻게 찾았는지" fix="해결 방법과 결과(수치)" />
 
-## 회고
-배운 점, 아쉬운 점, 다음에 다르게 할 점.
+## 성능 검증
+측정 조건과 결과(수치).
+
+## 테스트
+테스트 범위와 실행 방법.
+
+## 한계 및 개선 방향
+- 남은 과제
 ```
 
 - `<Adr>` 의 `status`: `제안` · `채택` · `대체됨` · `폐기`. `open` 을 쓰면 펼쳐진 상태로 시작
@@ -318,7 +326,7 @@ const hello = 'world';
 | `src/assets/covers/**/.gitkeep` | 빈 커버 폴더를 유지 |
 | `astro.config.mjs`, `tsconfig.json`, `integrations/`, `scripts/` | 빌드 설정 · 검증 스크립트 |
 | `.github/workflows/deploy.yml` | 자동 배포 |
-| `CLAUDE.md`, `docs/`, `README.md` | 규칙과 문서 |
+| `docs/`, `README.md` | 규칙과 문서 |
 
 ### 절대 커밋하면 안 되는 파일 (`.gitignore` 에 등록됨)
 
@@ -330,7 +338,7 @@ const hello = 'world';
 | 개인 원본 | `_private/`, `*.psd`, `*.fig`, `*.sketch` | 이력서 원본, 고해상도 사진, 디자인 원본. 사이트에 올릴 최종본만 `public/` · `src/assets/` 에 |
 | 로그 · 테스트 결과 | `*.log`, `coverage/`, `playwright-report/`, `test-results/` | 실행할 때마다 바뀌는 파일 |
 | OS · 에디터 | `.DS_Store`, `Thumbs.db`, `desktop.ini`, `.idea/`, `.vscode/*`, `*.swp` | 개인 환경 파일 |
-| 개인 도구 설정 | `.claude/settings.local.json` | 개인 권한 설정 (공유 규칙은 `CLAUDE.md`) |
+| 개인 도구 설정 | `.claude/settings.local.json`, `CLAUDE.md` | 개인 권한 설정, Claude 작업 규칙 |
 | 옛 Jekyll 잔여물 | `_site/`, `.jekyll-cache/`, `Gemfile.lock`, `vendor/` | 더 이상 사용 안 함 |
 
 커밋 전에 `git status` 로 위 파일이 목록에 없는지 확인하세요.
